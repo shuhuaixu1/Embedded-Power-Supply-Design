@@ -139,3 +139,54 @@ At a 6 V battery voltage:
 - **Voltage drop: 29.30 mV**
 
 This agrees with the simulated voltage drop across the battery resistance model.
+## Simulation Results
+
+All simulations were performed at battery voltages of 6 V, 7.4 V, and 8.4 V, with a nominal 500 mA load and a 1 A transient load.
+
+### 1. Startup Response
+
+![Startup Response](images/startup.png)
+
+The converter reaches its steady-state output of approximately 3.327 V within 500 µs, demonstrating controlled soft-start behavior.
+
+### 2. Output Voltage Ripple
+
+![Output Voltage Ripple](images/output_ripple.png)
+
+The output voltage ripple remains below 5 mV peak-to-peak across all three input voltages under nominal load conditions.
+
+### 3. Load Transient — Undershoot
+
+![Load Undershoot](images/load_undershoot.png)
+
+A load increase from 500 mA to 1 A produces a maximum voltage drop of approximately 65 mV before the converter recovers.
+
+### 4. Load Transient — Overshoot
+
+![Load Overshoot](images/load_overshoot.png)
+
+A load decrease from 1 A to 500 mA produces a maximum voltage overshoot of approximately 66 mV.
+
+### 5. Inductor Current Ripple
+
+![Inductor Current Ripple](images/inductor_ripple.png)
+
+The inductor exhibits triangular current waveforms consistent with the 700 kHz switching frequency. The maximum simulated inductor current during the load transient is approximately 1.68 A.
+
+## Performance Summary
+
+| Parameter | 6 V | 7.4 V | 8.4 V |
+|---|---:|---:|---:|
+| Average Output Voltage | 3.327 V | 3.327 V | 3.327 V |
+| Output Ripple | 3.19 mV | 3.96 mV | 4.48 mV |
+| Minimum Transient Voltage | 3.263 V | 3.262 V | 3.262 V |
+| Maximum Transient Voltage | 3.392 V | 3.392 V | 3.392 V |
+| Conversion Efficiency | 95.87% | 95.81% | 95.72% |
+| Converter Power Loss | 72.31 mW | 73.39 mW | 75.05 mW |
+| Peak Transient Inductor Current | 1.462 A | 1.622 A | 1.682 A |
+| Input Voltage Ripple | 24.60 mV | 25.03 mV | 24.45 mV |
+| Battery Resistance Voltage Drop | 29.30 mV | 23.74 mV | 20.91 mV |
+
+Efficiency and converter power loss were calculated at nominal load, excluding losses through the modeled battery internal resistance.
+
+All results are simulation-based and have not been experimentally validated.
