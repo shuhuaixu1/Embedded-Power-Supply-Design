@@ -238,3 +238,13 @@ Key achievements include:
 - Voltage regulation and load transient analysis
 - Non-ideal component modeling
 - Engineering documentation
+## References
+
+- [Analog Devices LT8610 Datasheet and Reference Circuit](https://www.analog.com/en/products/lt8610.html)
+- Manufacturer datasheets and characteristic curves linked in the Component Selection section.
+
+## Design Attribution
+
+This project was adapted from the original Linear Technology (now Analog Devices) LT8610 demonstration circuit in LTspice.
+
+My independent contributions include adapting the circuit for a 6–8.4 V battery input, selecting components, modeling non-ideal characteristics, performing simulation tests, and analyzing converter performance.
