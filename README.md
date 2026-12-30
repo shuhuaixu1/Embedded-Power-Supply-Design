@@ -9,6 +9,13 @@ Designed and simulated an LT8610-based synchronous buck converter in LTspice to 
 
 This project explores power electronics, component selection, circuit simulation, and performance evaluation under non-ideal operating conditions.
 
+### Key Results
+
+- **95.7–95.9%** simulated conversion efficiency
+- **4.48 mV** maximum nominal-load output ripple
+- **3.327 V** regulated average output from a 6–8.4 V battery
+- **±5%** voltage regulation maintained during tested load transients
+
 ## Design Specifications
 
 | Parameter | Specification |
@@ -95,10 +102,9 @@ Using the LT8610 datasheet's initial inductance selection equation:
 
 - Switching frequency: 700 kHz
 - Estimated switch voltage drop: 0.15 V
-- L = (3.3 + 0.15) / 700,000
-- **Calculated inductance: 4.93 µH**
+- L = (3.3 + 0.15) / 0.7 = 4.93 µH
 
-A standard 4.7 µH shielded power inductor was selected.
+The selected inductor has a typical saturation current of 4.6 A and an RMS current rating of 3.9 A for a 20°C temperature rise. The maximum simulated transient current of 1.71 A remains below its saturation current rating.
 
 ### 4. Capacitor DC Bias Derating
 
@@ -140,7 +146,15 @@ At a 6 V battery voltage:
 
 This agrees with the simulated voltage drop across the battery resistance model.
 ## Simulation Results
+### Test Methodology
 
+- Total simulation duration: 4 ms
+- Battery voltage sweep: 6 V, 7.4 V, and 8.4 V
+- Nominal load resistance: 6.6 Ω
+- Additional transient load: 500 mA
+- Load transient applied from approximately 1 ms to 2 ms
+- Load transition rise and fall times: 1 µs
+- Steady-state measurements collected from 3 ms to 4 ms
 All simulations were performed at battery voltages of 6 V, 7.4 V, and 8.4 V, with a nominal 500 mA load and a 1 A transient load.
 
 ### 1. Startup Response
