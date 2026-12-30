@@ -190,3 +190,23 @@ The inductor exhibits triangular current waveforms consistent with the 700 kHz s
 Efficiency and converter power loss were calculated at nominal load, excluding losses through the modeled battery internal resistance.
 
 All results are simulation-based and have not been experimentally validated.
+## Component Tolerance Analysis
+
+A reduced-component tolerance test was performed to evaluate the converter's performance under less favorable component conditions.
+
+| Component | Baseline Value | Reduced Value |
+|---|---:|---:|
+| Inductor (L1) | 4.7 µH | 3.76 µH |
+| Effective Output Capacitance (C4) | 28 µF | 22.4 µF |
+
+### Simulation Results
+
+| Parameter | 6 V | 7.4 V | 8.4 V |
+|---|---:|---:|---:|
+| Output Voltage Ripple | 4.86 mV | 6.03 mV | 6.69 mV |
+| Conversion Efficiency | 95.84% | 95.63% | 95.63% |
+| Peak Transient Inductor Current | 1.62 A | 1.70 A | 1.71 A |
+
+The output voltage remained between 3.257 V and 3.398 V during the tested load transients, satisfying the ±5% voltage regulation target of 3.135–3.465 V.
+
+This test was conducted before introducing the battery internal resistance model and represents a selected reduced-component tolerance case rather than a comprehensive worst-case analysis.
