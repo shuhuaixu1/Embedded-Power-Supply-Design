@@ -1,3 +1,6 @@
+## Circuit Schematic
+
+![Final Circuit Schematic](images/final_schematic.png)
 
 ## Component Selection
 
