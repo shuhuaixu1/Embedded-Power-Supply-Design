@@ -60,3 +60,82 @@ Effective capacitance and series resistance were estimated using manufacturer ch
 | R4 | 0.1 Ω | Battery internal resistance model |
 | Rload | 6.6 Ω | Nominal 500 mA load |
 | I1 | 500 mA pulse | Additional transient load |
+
+
+
+## Engineering Calculations
+
+### 1. Duty Cycle
+
+For an ideal buck converter:
+
+**D = Vout / Vin**
+
+- At 6 V: D = 3.3 / 6 = 55.0%
+- At 8.4 V: D = 3.3 / 8.4 = 39.3%
+
+The theoretical duty cycle decreases as input voltage increases.
+
+### 2. Feedback Resistor Network
+
+The LT8610 has a feedback reference voltage of 0.970 V.
+
+**Vout = Vref × (1 + R2/R3)**
+
+- Vout = 0.970 × (1 + 1000/412)
+- **Calculated output: 3.324 V**
+
+This closely matches the simulated average output of 3.327 V.
+
+### 3. Inductor Selection
+
+Using the LT8610 datasheet's initial inductance selection equation:
+
+**L = (Vout + Vsw) / fsw**
+
+- Switching frequency: 700 kHz
+- Estimated switch voltage drop: 0.15 V
+- L = (3.3 + 0.15) / 700,000
+- **Calculated inductance: 4.93 µH**
+
+A standard 4.7 µH shielded power inductor was selected.
+
+### 4. Capacitor DC Bias Derating
+
+Ceramic capacitors lose effective capacitance under applied DC voltage.
+
+**Ceff = Cnominal × (1 − derating fraction)**
+
+| Capacitor | Nominal | Estimated Loss | Effective |
+|---|---:|---:|---:|
+| Input | 10 µF | 18% | 8.2 µF |
+| Output | 47 µF | 40.4% | 28 µF |
+
+These estimated effective capacitances were used in the LTspice simulation.
+
+### 5. Power Conversion Efficiency
+
+**Efficiency = (Pout / Pin) × 100%**
+
+At a 6 V battery voltage:
+
+- Converter input power: 1.74925 W
+- Output power: 1.67694 W
+- **Simulated efficiency: 95.87%**
+
+This excludes battery internal resistance losses.
+
+### 6. Battery Internal Resistance
+
+Using Ohm's law:
+
+**Vdrop = Iin × Rbattery**
+
+At a 6 V battery voltage:
+
+- Average input current: 0.29304 A
+- Assumed battery internal resistance: 0.1 Ω
+- Vdrop = 0.29304 × 0.1 = 0.02930 V
+- **Voltage drop: 29.30 mV**
+
+This agrees with the simulated voltage drop across the battery resistance model.
