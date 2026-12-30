@@ -1,6 +1,31 @@
+
+# Embedded Power Supply Design
+
+**Shuhuai Xu | Independent Electrical Engineering Project | December 2026**
+
+## Project Overview
+
+Designed and simulated an LT8610-based synchronous buck converter in LTspice to convert a 6–8.4 V battery input into a stable 3.3 V supply rail.
+
+This project explores power electronics, component selection, circuit simulation, and performance evaluation under non-ideal operating conditions.
+
+## Design Specifications
+
+| Parameter | Specification |
+|---|---|
+| Voltage Regulator | LT8610 |
+| Input Voltage | 6–8.4 V |
+| Target Output Voltage | 3.3 V |
+| Switching Frequency | 700 kHz |
+| Nominal Load | 500 mA |
+| Transient Load | 1 A |
+| Output Voltage Tolerance | ±5% |
+
 ## Circuit Schematic
 
 ![Final Circuit Schematic](images/final_schematic.png)
+
+*Figure 1. Final LT8610 buck converter schematic, adapted from the Analog Devices reference circuit.*
 
 ## Component Selection
 
